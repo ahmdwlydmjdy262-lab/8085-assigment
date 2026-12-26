@@ -1,0 +1,22 @@
+; Name:Ahmed Walled MAGDY
+; Student ID: 2025003765
+; Section: 8
+; Question: Q3 Count Even and Odd Numbers in Array
+LXI H, 2500H
+MOV C, M
+MVI D, 00H
+MVI E, 00H
+LOOP: INR L
+MOV A, M
+ANI 01H
+JZ EVEN
+INR E
+JMP NEXT
+EVEN: INR D
+NEXT: DCR C
+JNZ LOOP
+MOV A, D
+STA 2600H
+MOV A, E
+STA 2601H
+HLT
